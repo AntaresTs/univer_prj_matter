@@ -4,6 +4,7 @@ tmp/
 *.out
 *.toc
 *.synctex.gz
+*.drawio.bkp
 .venv/
 __pycache__/
 .DS_Store
