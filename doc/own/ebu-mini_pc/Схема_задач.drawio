@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.0.3 Chrome/140.0.7339.249 Electron/38.7.0 Safari/537.36" version="29.0.3">
   <diagram name="Page-1" id="f7m12EAAaIJ4a1DiBM52">
-    <mxGraphModel dx="2272" dy="869" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="2035" dy="724" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -59,25 +59,25 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="VJfZkA8UiKnwMTJ989wY-9" value="Create maketanya board" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="340" y="680" width="120" height="60" as="geometry" />
+          <mxGeometry x="380" y="690" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="VJfZkA8UiKnwMTJ989wY-11" value="Electric sheme" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="250" y="840" width="120" height="60" as="geometry" />
+          <mxGeometry x="290" y="850" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="VJfZkA8UiKnwMTJ989wY-13" value="Trassirovka platy" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="425" y="840" width="120" height="60" as="geometry" />
+          <mxGeometry x="465" y="850" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="VJfZkA8UiKnwMTJ989wY-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="VJfZkA8UiKnwMTJ989wY-15" target="VJfZkA8UiKnwMTJ989wY-9">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="VJfZkA8UiKnwMTJ989wY-15" value="Upravleniye robo-rukoy" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="150" y="570" width="120" height="60" as="geometry" />
+          <mxGeometry x="190" y="580" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="VJfZkA8UiKnwMTJ989wY-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="VJfZkA8UiKnwMTJ989wY-19" target="VJfZkA8UiKnwMTJ989wY-9">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="VJfZkA8UiKnwMTJ989wY-19" value="Развести светодиоды" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="150" y="500" width="120" height="60" as="geometry" />
+          <mxGeometry x="190" y="500" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="VJfZkA8UiKnwMTJ989wY-24" value="Реализация CAN230" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="130" y="380" width="120" height="60" as="geometry" />
@@ -92,7 +92,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="VJfZkA8UiKnwMTJ989wY-30" value="Может быть GSM модуль" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="150" y="640" width="120" height="60" as="geometry" />
+          <mxGeometry x="190" y="670" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="VJfZkA8UiKnwMTJ989wY-37" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="VJfZkA8UiKnwMTJ989wY-34" target="VJfZkA8UiKnwMTJ989wY-36">
           <mxGeometry relative="1" as="geometry" />
@@ -102,6 +102,17 @@
         </mxCell>
         <mxCell id="VJfZkA8UiKnwMTJ989wY-36" value="Подключение по USB, в разъем камеры, IP камера" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="760" y="490" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="VJfZkA8UiKnwMTJ989wY-39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="VJfZkA8UiKnwMTJ989wY-38" target="VJfZkA8UiKnwMTJ989wY-9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="345" y="570" />
+              <mxPoint x="345" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="VJfZkA8UiKnwMTJ989wY-38" value="Развести CAN интерфейс" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="540" width="120" height="60" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
