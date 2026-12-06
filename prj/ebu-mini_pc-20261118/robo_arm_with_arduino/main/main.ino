@@ -65,7 +65,7 @@ void loop() {
     int half = SERVO2MAX;  // половина хода
     pwm.setPWM(4, 0, half);
   } else {                                   // отпущена
-    pwm.setPWM(4, 0, SERVO2MIN);             // закрыто
+    pwm.setPWM(4, 0, SERVO2MIN * 2);             // закрыто
   }
 
   delay(15);
