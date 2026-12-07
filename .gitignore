@@ -10,3 +10,8 @@ __pycache__/
 .DS_Store
 build*
 dist*
+*.bbl
+*.bcf
+*.blg      
+report.pdf
+*.run.xml
