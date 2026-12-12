@@ -1,0 +1,212 @@
+\documentclass[a4paper]{article}
+
+% ===== ПАКЕТЫ ======
+\usepackage{indentfirst}                        
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage{caption}                        
+\usepackage{pdfpages}                        
+\usepackage{graphicx}
+\usepackage{chngcntr}                          
+\usepackage{float}                                
+\usepackage{url}
+\usepackage{microtype}
+\usepackage{longtable}                          
+\usepackage{easyReview}
+
+% Библиография
+\usepackage{csquotes}
+\usepackage[backend=biber]{biblatex}
+
+\usepackage{tocloft}                            
+\usepackage[english,russian]{babel}  % русский язык
+\usepackage{fontspec}
+\usepackage{totcount}		% Для инициилизации счетчиков
+\usepackage{enumitem}		% Для нужного формата списков
+
+
+
+% ===== БИБЛИОГРАФИЯ =====
+\addbibresource{bibliography.bib}
+%\bibliographystyle{gost-numeric}                
+
+
+% ===== ОСНОВНЫЕ НАСТРОЙКИ ДЛЯ XeLaTeX =====
+
+
+\setmainfont{Verdana}
+\setlength{\emergencystretch}{3em}  % помогает избежать вылезания текста за края
+
+\usepackage[bigdelims,vvarbb]{newtxmath}
+\usepackage[cal=boondoxo]{mathalfa}
+
+\usepackage[fontsize=14pt]{fontsize}
+
+% ===== РАМКИ =====
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{ifthen}
+\usepackage{lipsum}
+
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\pagestyle{empty}
+\fancyhf{}
+
+\newcounter{pagecount}
+
+% ===== НАСТРОЙКИ ПОДПИСЕЙ И ОТСТУПОВ =====
+\counterwithin{figure}{section}                 
+
+\captionsetup[figure]{
+	labelsep=endash,
+	name={Рисунок}
+}                
+
+\setlength{\intextsep}{1\baselineskip}
+
+\geometry{left=3cm, right=1.5cm, top=2cm, bottom=2.5cm}
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+% ===== ПЕРЕОПРЕДЕЛЕНИЕ РАЗДЕЛОВ =====
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{1.25cm}% 
+	{-3.5ex \@plus -1ex \@minus -.2ex}% 
+	{2.3ex \@plus.2ex}%
+	{
+		\clearpage
+		\bfseries
+		\fontsize{16}{1.5}\selectfont
+}}
+
+\renewcommand\subsection{\@startsection{subsection}{2}{1.25cm}% 
+	{-3.5ex \@plus -1ex \@minus -.2ex}% 
+	{2.3ex \@plus.2ex}%
+	{
+		\bfseries
+		\fontsize{14}{1.5}\selectfont
+}}
+
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname\space}
+\makeatother
+
+% ===== ОГЛАВЛЕНИЕ =====
+% Включаем русские названия
+\addto\captionsrussian{%
+	\renewcommand{\contentsname}{Оглавление}%
+	\renewcommand{\refname}{Список использованных источников}%
+}
+
+% Настройка tocloft для правильных переносов
+\renewcommand{\cfttoctitlefont}{\hspace*{\fill}\bfseries}
+\renewcommand{\cftaftertoctitle}{\hspace*{\fill}}
+
+% ВКЛЮЧАЕМ ПЕРЕНОСЫ в оглавлении — это ключевое!
+\renewcommand{\cftsecfont}{\normalfont\raggedright}  % вместо \normalfont
+\renewcommand{\cftsecpagefont}{\normalfont}
+%\setlength{\cftsecnumwidth}{2.5em}  % увеличиваем место под номер секции
+%\setlength{\cftsubsecnumwidth}{3.5em}  % для подсекций
+
+%\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+
+\renewcommand{\cftsecdotsep}{\cftdotsep}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftsecnumwidth}{2.5em}
+\setlength{\cftsubsecnumwidth}{3.5em}
+\renewcommand{\numberline}[1]{#1~}
+
+
+% -------------------------------------------------
+
+
+\begin{document}
+
+	\begin{titlepage}
+		
+		Изучение
+		
+		Le glori a vulpes!
+		
+		
+	\end{titlepage}	
+	
+	\section{Темы изучения}
+
+		\begin{itemize}
+			\item CAN-шина
+			\item Датчик детонации
+		\end{itemize}
+	
+	\section{CAN-шина}
+	
+        С начала начнем с этой статьи \cite{can-bys_aabzel2025}
+
+
+		CAN шина - это двупроводной, дифференциальный, последовательный, полудуплексный интерфейс для передачи бинарных данных.
+		
+		CAN определяет два уровня модели OSI - физический и канальный(как передаются данные).
+		
+		
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\linewidth]{../../../../../../Projects/University_PISh/reserch/report/tex/img/CAN-bus-sheme}
+			\caption{Общая схема CAN-шины}
+			\label{fig:can-bus-sheme}
+		\end{figure}
+		
+		Если передатчик не смог отправить передачу более 255 раз. Тогда CAN трансивер переходит в режим CAN bus-Off.
+		
+		CAN матрица - схема организации данных в сети CAN. Определяет какие данные между какими устройствами могут передаватся, и как эти данные интерпретировать.
+		
+		Доменантный уровень (лог 1) - Выглядит как отсутствие сигнала, соответственно 0 на лог. анализаторе
+		
+		Рецессивный уровень (лог 0) - Выглядит как присутствие сигнала, соответственно 1 на лог. анализаторе
+		
+		Физически шина выглядит как витая пара (два провода скрученных вместе), название проводов CAN\_H и CAN\_L. Информация передается как разность сигнала между CAN\_H и CAN\_L. Шина позоляет подключать до 127 устройств.
+		
+		CAN шина на минимальной скорости передачи данных (5-10кбит/с) может достигать 5 км.
+		
+		CAN так же определяет распиновку разъема DB-9.
+		
+		
+		\subsection{Канальный уровень}
+		
+			Максимальный размер полезной информации 8байт (64 бит). Он содержит параметры, у каждого параметр есть свой номер. Максимально может быть 64 параметра, и соответственно 1 бит - 1 параметр.
+			
+			Главное преймущество CAN это разрешение коллизий налету. Это происходит при помощи сверки по битово ID. Если у устройства 2 ID меньше чем у устройства 1, то когда они оба будут транслировать в сеть, устройство 1 увидит низкий сигнал при передачи ID первым устройством и перестанет передавать.
+			
+			Битовые поля:
+			\begin{enumerate}
+				\item SOF (Start of Frame) - сообщающий о начале фрейма и позволяющий синхронизировать узлы после фазы ожидания;
+				\item ID (Identifier) - Может иметь 11- или 29-битный размер. Устройство с меньшим ID выигрывает арбитраж. Соответственно, чем меньше ID, тем выше приоритет у устройства;
+				\item RTR (Remote Transmission Request) - Если устройство передает данные, то бит RTR принимает рецессивное состояние. Если устройство запрашивает сообщение от другого узла – бит RTR принимает доминантное состояние;
+				\item IDE - Если IDE принимает доминантное состояние – это значит, что используется стандартный 11-битный идентификатор. Если IDE принимает рецессивное состояние, то принимающий контроллер должен быть готов к приему оставшейся части расширенного 29-битного идентификатора;
+				\item r0 - резервный бит
+				\item DLC - 4-битное поле длины данных , которое кодирует, сколько байтов данных будет передано в сообщении. В классическом CAN DLC может принимать значение в диапазоне 0…8.
+				\item DATA - В классическом CAN фрейм может содержать 0…8 байтов данных
+				\item CRC - 15-битный контрольный CRC-код для переданных данных
+				\item CRC D - бит-ограничитель для поля CRC
+				\item ACK - бит подтверждения сообщения. В исходном фрейме передатчик использует рецессивное состояние этого бита (1). В свою очередь приемники при отсутствии ошибок должны установить в этом бите доминантное состояние (0). Другими словами, если на шине есть хотя бы один активный приемник, то в этом бите будет установлено доминантное состояние(1);
+				\item ACK D - бит-ограничитель (Delimiter) для ACK
+				\item EOF (End-of-Frame) - 7-битное поле окончания фрейма
+				\item IFS (Interframe Space) - меж фреймовый интервал, необходимый для того, чтобы приемник успел поместить сообщение в буфер.
+			\end{enumerate}
+			
+			Если передатчик не увидит бит подтверждения ACK то он продолжит передавать сообщение снова, и будет ег передовать 255
+		
+			
+			Обычно используется транспортный протокол ISO-TP (ISO 15765-2).
+			
+			На уровне приложений обычно используются следующие: CCP, XCP, CanOpen, UDS или J1939
+		
+		
+		Стандарт описывающий шину - ISO 11898
+
+% ==========================
+    \printbibliography
+
+\end{document}
