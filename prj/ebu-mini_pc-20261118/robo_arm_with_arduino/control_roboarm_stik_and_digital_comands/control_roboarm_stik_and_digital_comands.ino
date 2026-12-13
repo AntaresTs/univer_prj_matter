@@ -3,8 +3,8 @@
  * @brief Прошивка контроллера робо-руки на базе Arduino Nano и PCA9685.
  * @details Реализует управление сервоприводами через джойстик или UART команды.
  *          Поддерживает динамическое изменение I2C адреса, проверку целостности
- *          команд через XOR checksum, и аппаратное прерывание для опроса джойстика.
- * @version 3.2
+ *          команд через XOR checksum. Использует millis() для периодических задач.
+ * @version 3.3
  * @date 2026-12-14
  */
 
@@ -24,6 +24,9 @@
 
 /** @brief Размер буфера для приема UART команд. */
 #define BUF_SIZE 64
+
+/** @brief Интервал опроса джойстика в миллисекундах (20 мс = 50 Гц). */
+#define JOYSTICK_INTERVAL_MS 20
 
 /** @brief Указатель на объект драйвера PCA9685. */
 Adafruit_PWMServoDriver* pwm = nullptr;
@@ -116,11 +119,8 @@ char cmdBuffer[BUF_SIZE];
 /** @brief Текущий индекс записи в буфер cmdBuffer. */
 uint8_t cmdIndex = 0;
 
-/** @brief Флаг прерывания Timer1 для периодического опроса джойстика. */
-volatile bool joystickFlag = false;
-
-/** @brief Таймер для периодических фоновых задач (используется millis()). */
-unsigned long lastMillis = 0;
+/** @brief Таймер последнего обновления джойстика (используется millis()). */
+unsigned long lastJoystickUpdate = 0;
 
 /**
  * @brief Инициализация драйвера PCA9685 с указанным I2C адресом.
@@ -139,8 +139,8 @@ void setupPWM(uint8_t addr) {
 
 /**
  * @brief Инициализация периферии и системных переменных.
- * @details Настраивает последовательный порт, EEPROM, Timer1 для прерываний,
- *          Watchdog для автоматического ресета при зависании.
+ * @details Настраивает последовательный порт, EEPROM, Watchdog для 
+ *          автоматического ресета при зависании.
  */
 void setup() {
   wdt_disable();
@@ -157,16 +157,6 @@ void setup() {
   Serial.begin(115200);
   setupPWM(i2cAddr);
   
-  noInterrupts();
-  TCCR1A = 0;
-  TCCR1B = 0;
-  TCNT1  = 0;
-  OCR1A  = 31249;
-  TCCR1B |= (1 << WGM12);
-  TCCR1B |= (1 << CS11) | (1 << CS10);
-  TIMSK1 |= (1 << OCIE1A);
-  interrupts();
-  
   wdt_enable(WDTO_2S);
   
   delay(10);
@@ -175,24 +165,20 @@ void setup() {
 
 /**
  * @brief Главный цикл программы.
- * @details Выполняет сброс watchdog, обработку UART команд,
- *          проверку флага прерывания Timer1 и периодические задачи.
+ * @details Выполняет сброс watchdog, обработку UART команд и периодический
+ *          опрос джойстика с интервалом JOYSTICK_INTERVAL_MS.
  */
 void loop() {
   wdt_reset();
   
   processSerial();
   
-  if (joystickFlag) {
-    joystickFlag = false;
+  unsigned long currentMillis = millis();
+  if (currentMillis - lastJoystickUpdate >= JOYSTICK_INTERVAL_MS) {
+    lastJoystickUpdate = currentMillis;
     if (!pcControlEnabled) {
       updateFromJoystick();
     }
-  }
-  
-  unsigned long currentMillis = millis();
-  if (currentMillis - lastMillis >= 100) {
-    lastMillis = currentMillis;
   }
 }
 
@@ -463,19 +449,10 @@ void executeCommand(char* str) {
 }
 
 /**
- * @brief Обработчик прерывания Timer1 (срабатывает каждые 20 мс).
- * @details Устанавливает флаг joystickFlag для периодического опроса
- *          джойстика в главном цикле loop().
- */
-ISR(TIMER1_COMPA_vect) {
-  joystickFlag = true;
-}
-
-/**
  * @brief Обновление позиций сервоприводов на основе аналоговых входов джойстика.
- * @details Вызывается из loop() только когда pcControlEnabled == false.
- *          Читает аналоговые значения, маппит их в диапазон ШИМ и отправляет
- *          в PCA9685. Также обрабатывает кнопку захвата.
+ * @details Вызывается из loop() каждые JOYSTICK_INTERVAL_MS миллисекунд,
+ *          только когда pcControlEnabled == false. Читает аналоговые значения,
+ *          маппит их в диапазон ШИМ и отправляет в PCA9685.
  */
 void updateFromJoystick() {
   for (uint8_t i = 0; i < NUM_SERVOS; i++) {
