@@ -6,13 +6,6 @@ Adafruit_PWMServoDriver pwm = Adafruit_PWMServoDriver(0x42);
 
 // Значения калибровки для DS3240
 // 0 градусов и 180 градусов (в тиках ШИМ из 4096) В вашем коде используется setPWM с 12-битным разрешением (0–4095). При частоте 50 Гц один тик ≈ 4,88 мкс.
-#define SERVOMIN  102 // Минимальная длина импульса
-#define SERVOMAX  512 // Максимальная длина импульса
-
-#define SERVO2MIN  90 // Минимальная длина импульса
-#define SERVO2MAX  512 // Максимальная длина импульса
-                      
-#define BUTTONPIN 8
 
 // Таблица калибровки: {пин, min, max, канал PCA9685}
 struct PotCalib {
@@ -52,15 +45,6 @@ void setup() {
 }
 
 void loop() {
-//  int num_pots = 3;
-//
-//  int down_pot = analogRead(pots[num_pots].pin);
-//  int val = map(down_pot, pots[num_pots].minVal, pots[num_pots].maxVal, SERVOMIN, SERVOMAX);
-//  //int pulse = map(val, 0, 180, SERVOMIN, SERVOMAX);
-//  pwm.setPWM(4, 0, val);
-//
-//  delay(20);
-  
   for (uint8_t i = 0; i < array_size; i++) {
     if (!isAnalogPin(pots[i].pin)) continue;   // не аналоговый — пропуск
     int v = analogRead(pots[i].pin);
