@@ -5,6 +5,10 @@
  * Каждый запрос к модели является независимым (без накопления истории чата).
  * Программа работает в цикле, ожидая ввода пользователя, пока не будет введена
  * команда выхода.
+ * 
+ * Подключены два инструмента с разным количеством аргументов:
+ *   - print_to_console    (1 аргумент)
+ *   - print_three_messages (3 аргумента)
  */
 
 #include <iostream>
@@ -41,6 +45,7 @@ const std::string MODEL_NAME = "local-model";
  */
 json get_tools_schema() {
     return json::array({
+        // Инструмент 1: вывод одного сообщения в консоль
         {
             {
                 "type", "function"
@@ -79,6 +84,66 @@ json get_tools_schema() {
                     }
                 }
             }
+        },
+        // Инструмент 2: вывод трёх сообщений в консоль
+        {
+            {
+                "type", "function"
+            },
+            {
+                "function", {
+                    {
+                        "name", "print_three_messages"
+                    },
+                    {
+                        "description", "Выводит три отдельных сообщения в стандартный поток вывода (консоль) последовательно, каждое на новой строке с нумерацией."
+                    },
+                    {
+                        "parameters", {
+                            {
+                                "type", "object"
+                            },
+                            {
+                                "properties", {
+                                    {
+                                        "message1", {
+                                            {
+                                                "type", "string"
+                                            },
+                                            {
+                                                "description", "Первое сообщение для вывода"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "message2", {
+                                            {
+                                                "type", "string"
+                                            },
+                                            {
+                                                "description", "Второе сообщение для вывода"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "message3", {
+                                            {
+                                                "type", "string"
+                                            },
+                                            {
+                                                "description", "Третье сообщение для вывода"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "required", json::array({"message1", "message2", "message3"})
+                            }
+                        }
+                    }
+                }
+            }
         }
     });
 }
@@ -88,18 +153,40 @@ json get_tools_schema() {
 // ============================================================================
 
 /**
- * @brief Выполняет инструмент "print_to_console".
+ * @brief Выполняет инструмент "print_to_console" (1 аргумент).
  * @param args JSON-объект с аргументами (должен содержать ключ "message").
  * @return Строка с результатом выполнения для отправки обратно в модель.
  */
 std::string tool_print_to_console(const json& args) {
     std::string message = args.value("message", "[Пустое сообщение]");
-    std::cout << "\n\033[32m[ИНСТРУМЕНТ]: " << message << "\033[0m\n" << std::endl;
+    std::cout << "\n\033[32m[ИНСТРУМЕНТ: 1 сообщение]: " << message << "\033[0m\n" << std::endl;
     return "Сообщение успешно выведено в консоль.";
 }
 
 /**
+ * @brief Выполняет инструмент "print_three_messages" (3 аргумента).
+ * @param args JSON-объект с аргументами (должен содержать ключи "message1", "message2", "message3").
+ * @return Строка с результатом выполнения для отправки обратно в модель.
+ */
+std::string tool_print_three_messages(const json& args) {
+    std::string msg1 = args.value("message1", "[Пустое]");
+    std::string msg2 = args.value("message2", "[Пустое]");
+    std::string msg3 = args.value("message3", "[Пустое]");
+
+    std::cout << "\n\033[32m[ИНСТРУМЕНТ: 3 сообщения]:\n";
+    std::cout << "  1. " << msg1 << "\n";
+    std::cout << "  2. " << msg2 << "\n";
+    std::cout << "  3. " << msg3 << "\033[0m\n" << std::endl;
+
+    return "Три сообщения успешно выведены в консоль.";
+}
+
+/**
  * @brief Диспетчер инструментов. Вызывает нужную C++ функцию по имени из JSON.
+ * 
+ * Для подключения нового инструмента достаточно добавить новую ветку в этот
+ * диспетчер и реализовать соответствующую C++ функцию.
+ * 
  * @param tool_name Имя вызываемого инструмента.
  * @param arguments Строка JSON с аргументами.
  * @return Результат выполнения инструмента.
@@ -109,6 +196,9 @@ std::string execute_tool(const std::string& tool_name, const std::string& argume
     
     if (tool_name == "print_to_console") {
         return tool_print_to_console(args);
+    }
+    if (tool_name == "print_three_messages") {
+        return tool_print_three_messages(args);
     }
     
     return "Ошибка: Инструмент не найден.";
@@ -256,6 +346,9 @@ std::string process_single_request(const std::string& user_input, const json& to
  */
 int main() {
     std::cout << "=== Одиночные запросы к LLaMA.cpp (с поддержкой инструментов) ===\n";
+    std::cout << "Доступные инструменты:\n";
+    std::cout << "  - print_to_console     (1 аргумент)\n";
+    std::cout << "  - print_three_messages (3 аргумента)\n";
     std::cout << "Введите 'exit' или 'quit' для завершения.\n\n";
 
     // Получаем схему инструментов один раз при инициализации
