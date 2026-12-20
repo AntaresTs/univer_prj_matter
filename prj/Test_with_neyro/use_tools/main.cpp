@@ -87,59 +87,37 @@ json get_tools_schema() {
         },
         // Инструмент 2: вывод трёх сообщений в консоль
         {
-            {
-                "type", "function"
-            },
+            {"type", "function"},
             {
                 "function", {
-                    {
-                        "name", "print_three_messages"
-                    },
-                    {
-                        "description", "Выводит три отдельных сообщения в стандартный поток вывода (консоль) последовательно, каждое на новой строке с нумерацией."
-                    },
+                    {"name", "print_three_messages"},
+                    {"description", "Выводит три отдельных сообщения в стандартный поток вывода (консоль) последовательно, каждое на новой строке с нумерацией."},
                     {
                         "parameters", {
-                            {
-                                "type", "object"
-                            },
+                            {"type", "object"},
                             {
                                 "properties", {
                                     {
                                         "message1", {
-                                            {
-                                                "type", "string"
-                                            },
-                                            {
-                                                "description", "Первое сообщение для вывода"
-                                            }
+                                            {"type", "string"},
+                                            {"description", "Первое сообщение для вывода"}
                                         }
                                     },
                                     {
                                         "message2", {
-                                            {
-                                                "type", "string"
-                                            },
-                                            {
-                                                "description", "Второе сообщение для вывода"
-                                            }
+                                            {"type", "string"},
+                                            {"description", "Второе сообщение для вывода"}
                                         }
                                     },
                                     {
                                         "message3", {
-                                            {
-                                                "type", "string"
-                                            },
-                                            {
-                                                "description", "Третье сообщение для вывода"
-                                            }
+                                            {"type", "string"},
+                                            {"description", "Третье сообщение для вывода"}
                                         }
                                     }
                                 }
                             },
-                            {
-                                "required", json::array({"message1", "message2", "message3"})
-                            }
+                            {"required", json::array({"message1", "message2", "message3"})}
                         }
                     }
                 }
@@ -271,22 +249,14 @@ std::string process_single_request(const std::string& user_input, const json& to
     
     // Нейтральный системный промпт без упоминания конкретных инструментов
     messages.push_back({
-        {
-            "role", "system"
-        },
-        {
-            "content", "Ты полезный ассистент."
-        }
+        {"role", "system"},
+        {"content", "Ты полезный ассистент."}
     });
     
     // Сообщение пользователя
     messages.push_back({
-        {
-            "role", "user"
-        },
-        {
-            "content", user_input
-        }
+        {"role", "user"},
+        {"content", user_input}
     });
 
     // Цикл обработки вызовов инструментов
@@ -315,15 +285,9 @@ std::string process_single_request(const std::string& user_input, const json& to
 
                 // Добавляем результат инструмента в историю текущего запроса
                 json tool_message = {
-                    {
-                        "role", "tool"
-                    },
-                    {
-                        "tool_call_id", tool_call_id
-                    },
-                    {
-                        "content", tool_result
-                    }
+                    {"role", "tool"},
+                    {"tool_call_id", tool_call_id},
+                    {"content", tool_result}
                 };
                 messages.push_back(tool_message);
             }
