@@ -159,6 +159,7 @@ std::string tool_print_three_messages(const json& args) {
     return "Три сообщения успешно выведены в консоль.";
 }
 
+
 /**
  * @brief Диспетчер инструментов. Вызывает нужную C++ функцию по имени из JSON.
  * 
