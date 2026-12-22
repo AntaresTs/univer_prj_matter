@@ -201,18 +201,10 @@ std::string execute_tool(const std::string& tool_name, const std::string& argume
  */
 json send_chat_completion_request(const json& messages, const json& tools) {
     json payload = {
-        {
-            "model", MODEL_NAME
-        },
-        {
-            "messages", messages
-        },
-        {
-            "tools", tools
-        },
-        {
-            "tool_choice", "auto"
-        }
+        {"model", MODEL_NAME},
+        {"messages", messages},
+        {"tools", tools},
+        {"tool_choice", "auto"}
     };
 
     cpr::Response r = cpr::Post(
@@ -296,7 +288,6 @@ std::string process_single_request(const std::string& user_input, const json& to
             continue; 
         }
 
-        // Финальный ответ без вызова инструментов
         return message.value("content", "");
     }
 }
